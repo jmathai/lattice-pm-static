@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+      <!-- Site Title -->
+      <title>Lattice - Browser &amp; Local Mode</title>
+
+      <!-- SEO & Social -->
+      <meta name="description" content="Learn about Lattice's two operating modes: Browser Mode for instant access and Local Mode for enhanced capabilities with the Lattice Agent.">
+      <meta property="og:title" content="Lattice - Browser & Local Mode">
+      <meta property="og:description" content="Understand the difference between Browser Mode and Local Mode to decide whether Lattice Agent is right for your team.">
+      <meta property="og:type" content="website">
+      <meta property="og:url" content="https://withlattice.com/docs/local-mode/">
+      <meta property="og:image" content="https://withlattice.com/static/images/og-image.png">
+
+      <!-- Site favicon -->
+      <link rel="icon" type="image/x-icon" href="../../static/images/favicon/favicon.ico">
+      <link rel="apple-touch-icon" sizes="180x180" href="../../static/images/favicon/apple-touch-icon.png">
+      <link rel="icon" type="image/png" sizes="32x32" href="../../static/images/favicon/favicon-32x32.png">
+      <link rel="icon" type="image/png" sizes="16x16" href="../../static/images/favicon/favicon-16x16.png">
+      <meta name="msapplication-TileColor" content="#ffffff">
+      <meta name="theme-color" content="#1a1a1a">
+
+      <!-- MFP Css -->
+      <link rel="stylesheet" href="../../static/sofash/assets/css/magnific-popup.css">
+
+      <!-- Bootstrap Icons -->
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+      <!-- Custom Css -->
+      <link rel="stylesheet" type="text/css" href="../../static/css/bootstrap.min.css" />
+      <link rel="stylesheet" type="text/css" href="../../static/css/custom.css" />
+
+      <link rel="preconnect" href="https://fonts.googleapis.com">
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+      <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+      <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Raleway', sans-serif;
+            background-color: #1a1a1a;
+            color: #f0f0f0;
+        }
+
+        .error-container {
+            text-align: center;
+            padding: 40px;
+        }
+        .alert {
+            border: none;
+        }
+
+        .navbar {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: 100%;
+          z-index: 1030;
+        }
+
+        .sidebar {
+          position: fixed;
+          top: 58.5px;
+          bottom: 0;
+          left: 0;
+          width: 250px;
+          overflow-y: auto;
+          padding: 15px;
+        }
+
+        .sidebar .nav-link {
+          color: #f0f0f0;
+          font-size: 0.85em;
+        }
+
+        .main-content {
+          top: 58.5px;
+          margin-left: 250px;
+          padding: 20px;
+          position: relative;
+          font-size: .9em;
+        }
+        @media (max-width: 992px) {
+          .main-content {
+            margin-left: 0;
+          }
+        }
+        .font-italic {
+          font-style: italic;
+        }
+        h1{ font-size: 2.2em; color: #f0f0f0; }
+        h2{ font-size: 1.6em; color: #f0f0f0; }
+        h3{ font-size: 1.15em; color: #f0f0f0; }
+        h4{ font-size: 1.0em; color: #f0f0f0; }
+        h1 .text-muted {
+          font-size: .5em;
+          color: #999999;
+        }
+        p, li {
+          color: #cccccc;
+        }
+        a {
+          color: #8899cc;
+        }
+        .nav-item.section-title a {
+          text-decoration: underline;
+        }
+        code {
+          background-color: #2a2a2a;
+          color: #8899cc;
+          padding: 2px 6px;
+          border-radius: 3px;
+          font-size: .9em;
+        }
+        strong {
+          color: #f0f0f0;
+        }
+        .navbar-toggler {
+          width: 30px;
+          height: 30px;
+          padding: 0;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border: none;
+        }
+        .hamburger-icon {
+          display: inline-block;
+          width: 22px;
+          height: 16px;
+          background:
+            linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)) top / 100% 1.5px no-repeat,
+            linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)) center / 100% 1.5px no-repeat,
+            linear-gradient(rgba(255,255,255,0.7), rgba(255,255,255,0.7)) bottom / 100% 1.5px no-repeat;
+        }
+        @media (max-width: 991.98px) {
+          .navbar-collapse {
+            background-color: #1a1a1a;
+            padding: 12px 0;
+          }
+          .navbar-collapse .btn {
+            display: block;
+            width: 100%;
+            text-align: right;
+            padding: 10px 16px;
+            font-size: 16px;
+          }
+          .navbar-collapse {
+            text-align: right;
+          }
+        }
+        .diagram-container {
+          text-align: center;
+          margin: 24px 0;
+        }
+        .diagram-container img {
+          width: 100%;
+          max-width: 900px;
+          height: auto;
+        }
+        @media (max-width: 600px) {
+          .diagram-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+          }
+          .diagram-container img {
+            min-width: 700px;
+          }
+        }
+        .benefit-item {
+          margin-bottom: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+        <nav class="navbar navbar-expand-lg custom-nav stickyadd">
+            <div class="container">
+                <!-- LOGO -->
+                <a class="logo navbar-brand" href="../../index.html" data-track="nav-click-logo">
+                  <span class="logo-dark">
+                    <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" style="height: 40px; margin-top: -5px; fill: #f0f0f0;">
+                      <path d="M181.3 32.4c17.4 2.9 29.2 19.4 26.3 36.8L197.8 128l95.1 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3s29.2 19.4 26.3 36.8L357.8 128l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0L325.8 320l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8l9.8-58.7-95.1 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8L90.2 384 32 384c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 21.3-128L64 192c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3zM187.1 192L165.8 320l95.1 0 21.3-128-95.1 0z" />
+                    </svg>
+                    <span class="product-name">L<span class="animated-gradient">a</span>tt<span class="animated-gradient">i</span>ce</span>
+                  </span>
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" data-track="nav-click-menu-toggle">
+                    <span class="hamburger-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarCollapse">
+                    <ul class="navbar-nav mx-auto" id="mySidenav"></ul>
+                    <a href="../index.html" class="btn btn-sm" style="color: #8899cc;" data-track="nav-click-docs">Docs</a>
+                    <a href="../../app/community.html" class="btn btn-sm" style="color: #8899cc;" data-track="nav-click-community">Community</a>
+                    <a href="../../mission/index.html" class="btn btn-sm" style="color: #8899cc;" data-track="nav-click-mission">Mission</a>
+                    <a href="../../signin/index.html" class="btn btn-sm" style="color: #8899cc;" data-track="nav-click-sign-in">Sign In</a>
+                    <a href="../../signup/index.html" class="btn btn-sm" style="color: #8899cc;" data-track="nav-click-get-started">Get Started</a>
+                </div>
+            </div>
+        </nav>
+
+<div class="container-fluid">
+  <div class="row">
+    <!-- Sidebar -->
+    <nav class="col-md-3 col-lg-2 d-md-block sidebar d-none d-lg-block">
+        <ul class="section-items list-unstyled nav flex-column pb-3">
+            <li class="nav-item mt-3"><a class="nav-link" href="../index.html" data-track="local-mode-nav-back-to-docs"><span class="theme-icon-holder me-2"><i class="bi bi-arrow-left-circle"></i></span>All Docs</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-overview" data-track="local-mode-nav-overview"><span class="theme-icon-holder me-2"><i class="bi bi-1-circle"></i></span>Overview</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-browser-mode" data-track="local-mode-nav-browser-mode"><span class="theme-icon-holder me-2"><i class="bi bi-2-circle"></i></span>Browser Mode</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-local-mode" data-track="local-mode-nav-local-mode"><span class="theme-icon-holder me-2"><i class="bi bi-3-circle"></i></span>Local Mode</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-why-local" data-track="local-mode-nav-why-local"><span class="theme-icon-holder me-2"><i class="bi bi-4-circle"></i></span>Why Local Mode</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-security" data-track="local-mode-nav-security"><span class="theme-icon-holder me-2"><i class="bi bi-5-circle"></i></span>Security &amp; IT</a></li>
+            <li class="nav-item section-title mt-3"><a class="nav-link scrollto" href="index.html#nav-early-access" data-track="local-mode-nav-early-access"><span class="theme-icon-holder me-2"><i class="bi bi-6-circle"></i></span>Early Access</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="col-md-9 ms-sm-auto col-lg-10 px-md-5 main-content mb-5">
+      <article class="docs-article">
+        <header class="docs-header">
+          <h1 class="docs-heading">Browser &amp; Local Mode<div class="text-muted">Two ways to use Lattice.</div></h1>
+          <section class="docs-intro">
+            <p>Lattice works in two modes. <strong>Browser Mode</strong> is the default &mdash; everything runs in the cloud, no install required. <strong>Local Mode</strong> activates when the Lattice Agent is installed on your machine, unlocking additional capabilities like your own LLM credentials, local MCP servers, and access to corporate tools behind your VPN.</p>
+          </section>
+        </header>
+
+        <section class="docs-section">
+
+          <!-- Diagram -->
+          <div class="diagram-container">
+            <img src="../../static/images/docs/local-mode-diagram.svg" alt="Diagram comparing Browser Mode and Local Mode data flow, showing network boundaries and how traffic routes differently in each mode" data-track="local-mode-view-diagram">
+          </div>
+
+          <!-- Overview -->
+          <h2 class="section-heading" id="nav-overview">Overview</h2>
+          <p>Lattice is a browser-based product management tool. By default, it runs entirely in the cloud &mdash; you sign in, and everything works. No downloads, no configuration.</p>
+          <p>For teams that want more control, <strong>Local Mode</strong> adds capabilities that require a simple agent installed on your machine. When the agent is installed, Lattice detects it automatically. When it's not, Lattice falls back to Browser Mode. You never have to choose &mdash; it just works.</p>
+
+          <!-- Browser Mode -->
+          <h2 class="section-heading" id="nav-browser-mode">Browser Mode</h2>
+          <p>Browser Mode is how most people use Lattice today. It's the default experience.</p>
+          <ul>
+            <li><strong>No install required:</strong> Sign in from any browser and start working immediately</li>
+            <li><strong>Cloud-hosted:</strong> AI calls, file storage, and sessions are managed by Lattice servers</li>
+            <li><strong>Works everywhere:</strong> Any device with a modern browser &mdash; laptop, tablet, or shared workstation</li>
+            <li><strong>Always up to date:</strong> No agent versions to manage or update</li>
+          </ul>
+          <p>Browser Mode gives you the full Lattice experience for PRD drafting, research, annotation, expert review, publishing, and backlog refinement.</p>
+
+          <!-- Local Mode -->
+          <h2 class="section-heading" id="nav-local-mode">Local Mode</h2>
+          <p>Local Mode activates when the <strong>Lattice Agent</strong> is installed on your machine. The browser detects the agent automatically and routes AI work through it instead of Lattice's cloud servers.</p>
+          <ul>
+            <li><strong>LLM calls stay local:</strong> AI requests route through the agent on your machine, not through Lattice servers</li>
+            <li><strong>Your credentials:</strong> Use your own API keys with your preferred AI provider</li>
+            <li><strong>Local MCP servers:</strong> The agent connects to MCP servers and skills configured on your machine</li>
+            <li><strong>Corporate tool access:</strong> Reach tools behind your VPN &mdash; Jira, Glean, Confluence, and others &mdash; without proxy workarounds</li>
+            <li><strong>Seamless fallback:</strong> If the agent isn't running, Lattice switches to Browser Mode automatically</li>
+            <li><strong>IT-controlled access:</strong> IT admins can require Local Mode and disable fallback to Browser Mode, ensuring all AI traffic stays within your network</li>
+          </ul>
+
+          <!-- Why Local Mode -->
+          <h2 class="section-heading" id="nav-why-local">Why Local Mode</h2>
+          <p>Local Mode is designed for teams and individuals who need more control over how their AI tools operate.</p>
+
+          <h3>Your LLM, your cost controls</h3>
+          <p>Bring your own API keys. Use your company's negotiated AI provider contract. Track and manage usage on your terms, not ours.</p>
+
+          <h3>Access your local tools</h3>
+          <p>The Lattice Agent connects to MCP servers and skills already configured on your machine. If you have tools set up for your workflow &mdash; code search, internal knowledge bases, custom integrations &mdash; Lattice can use them.</p>
+
+          <h3>Reach corporate tools behind your VPN</h3>
+          <p>The agent runs on your laptop, so it inherits your machine's network access. It reaches tools like Jira, Glean, and Confluence the same way any application on your laptop would &mdash; no special proxy configuration, no firewall exceptions. If your laptop can reach it, so can the agent.</p>
+
+          <h3>Seamless experience</h3>
+          <p>There's no mode switch or setting to toggle. The browser checks for the agent on page load. If it's there, Local Mode activates. If not, Browser Mode handles everything. You get the same Lattice interface either way.</p>
+
+          <!-- Security & IT -->
+          <h2 class="section-heading" id="nav-security">Security &amp; IT Considerations</h2>
+          <p>Local Mode is designed to work within your existing security posture, not around it.</p>
+          <ul>
+            <li><strong>Data stays on your machine:</strong> In Local Mode, AI requests and responses flow through the agent on your laptop. They don't pass through Lattice servers.</li>
+            <li><strong>No credentials shared with Lattice:</strong> Your API keys and OAuth tokens are stored and used locally by the agent. Lattice never sees them.</li>
+            <li><strong>Works within corporate network policies:</strong> The agent operates inside your laptop's existing network boundary. No VPN tunnels, no firewall rule changes, no special IT exceptions needed.</li>
+            <li><strong>Secure communication:</strong> The browser communicates with the agent using standard, browser-native protocols on localhost.</li>
+            <li><strong>No inbound connections:</strong> The agent listens only on localhost. Nothing outside your machine can reach it.</li>
+          </ul>
+
+          <!-- Early Access -->
+          <h2 class="section-heading" id="nav-early-access">Early Access</h2>
+          <p>Local Mode is currently being tested by early adopters. We're working closely with initial users to refine the experience before a broader release.</p>
+          <p>If you're a PM interested in using your own AI credentials, connecting local tools, or accessing corporate resources through Lattice &mdash; we'd love to hear from you.</p>
+          <p>Reach out at <a href="mailto:hello@withlattice.com" data-track="local-mode-click-early-access-email">hello@withlattice.com</a> to join the program.</p>
+
+        </section>
+
+        <!-- CTA -->
+        <div class="text-center p-4 mt-4 mb-4 rounded" style="background: linear-gradient(135deg, #5a6fb5, #6a4290);">
+          <h5 class="text-white fw-bold mb-2">Interested in Local Mode?</h5>
+          <a href="mailto:hello@withlattice.com" class="btn btn-light btn-sm btn-rounded fw-bold" data-track="local-mode-click-cta-email">Get in Touch</a>
+        </div>
+
+      </article>
+    </main>
+  </div>
+</div>
+
+
+        <style type="text/css">
+          .footer {
+            margin-top: 20px;
+            border-top: solid 1px #3a3a3a;
+          }
+          .footer .magic-icon-gradient {
+            background: linear-gradient(90deg, #576f92, #8b5c83, #e7a563, #586d46);
+            background-size: 300%;
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            animation: gradientShift 5s ease-in-out infinite;
+            padding-left: 2px;
+            padding-right: 2px;
+          }
+        </style>
+        <footer class="footer pt-5 mb-3">
+          <div class="container">
+            <div class="row">
+              <div class="col-lg-12">
+                <div class="text-center">
+                  <div class="footer_detail">
+                    <p class="footer_desc mx-auto mb-0 mt-3">
+                      Created by mixing
+                      <i class="bi bi-hash magic-icon-gradient"></i> and
+                      <i class="bi bi-stars magic-icon-gradient"></i>.
+                    </p>
+                    <p class="footer_desc mx-auto mb-0 mt-3">
+                      Built by PMs, for PMs. 100% of profits fund education for
+                      children and young adults in India.
+                    </p>
+                    <p class="footer_desc mx-auto mb-0 mt-3">
+                      <a href="../../signup/index.html" style="color: #0ebdca !important" data-track="footer-click-get-started"
+                        >Get Started</a
+                      >
+                      | <a href="../../mission/index.html" data-track="footer-click-mission">Mission</a> |
+                      <a href="../../app/community.html" data-track="footer-click-community">Community</a> |
+                      <a href="../index.html" data-track="footer-click-docs">Docs</a>
+                    </p>
+                    <p class="footer_desc mx-auto mb-0 mt-3">
+                      <a href="mailto:hello@withlattice.com" data-track="footer-click-email"
+                        >hello@withlattice.com</a
+                      >
+                    </p>
+                    <div class="fot_div"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </footer>
+
+        <!-- Back To Top -->
+        <a href="index.html#" class="back_top" data-track="footer-click-back-to-top"> <i class="bi bi-chevron-up"> </i> </a>
+
+        <!-- Javascript -->
+        <script src="../../static/sofash/assets/js/jquery.min.js"></script>
+        <script src="../../static/sofash/assets/js/popper.min.js"></script>
+        <script src="../../static/sofash/assets/js/bootstrap.bundle.min.js"></script>
+        <script src="../../static/sofash/assets/js/jquery.easing.min.js"></script>
+        <script src="../../static/sofash/assets/js/scrollspy.min.js"></script>
+
+        <!-- MFP JS -->
+        <script src="../../static/sofash/assets/js/jquery.magnific-popup.min.js"></script>
+
+        <!-- CONTACT JS -->
+        <script src="../../static/sofash/assets/js/contact.js"></script>
+
+        <!-- Custom Js -->
+        <script src="../../static/sofash/assets/js/custom.js"></script>
+
+        <!-- Auth-aware nav button -->
+        <script>
+            (async function() {
+                var navBtn = document.querySelector("[data-track='nav-click-get-started']");
+                try {
+                    var res = await fetch("/api/auth/check", { credentials: "include" });
+                    var data = await res.json();
+                    if (data.authenticated) {
+                        navBtn.textContent = "Open App";
+                        navBtn.href = "/app/";
+                    }
+                } catch (e) {
+                    // Default "Get Started" is fine
+                }
+            })();
+        </script>
+
+        <script src="../../static/js/analytics.js"></script>
+    </body>
+</html>

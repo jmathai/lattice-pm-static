@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Lattice - Sign Up</title>
+
+    <meta
+      name="description"
+      content="Create your Lattice account and start your 14-day free trial. AI-powered backlog refinement for product managers."
+    />
+
+    <!-- Site favicon -->
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="../static/images/favicon/favicon.ico"
+    />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="../static/images/favicon/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="../static/images/favicon/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="../static/images/favicon/favicon-16x16.png"
+    />
+    <meta name="msapplication-TileColor" content="#ffffff" />
+    <meta name="theme-color" content="#1a1a1a" />
+
+    <!-- Bootstrap core CSS -->
+    <link
+      rel="stylesheet"
+      href="../static/sofash/assets/css/bootstrap.min.css"
+      type="text/css"
+    />
+
+    <!-- Bootstrap Icons -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <!-- Pe7 Icon -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="https://withlattice.com/static/sofash/assets/css/pe-icon-7.css"
+    />
+
+    <!-- Custom Css -->
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/sofash/assets/css/style.css"
+    />
+    <link
+      rel="stylesheet"
+      type="text/css"
+      href="../static/sofash/assets/css/style-custom.css@1.css"
+    />
+    <!-- Bootstrap Icons loaded via CDN -->
+
+    <style>
+      .signup-section {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 120px 0 60px;
+      }
+      .signup-card {
+        background: #242424;
+        border-radius: 16px;
+        padding: 2.5rem;
+        max-width: 480px;
+        width: 100%;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      }
+      .signup-card h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #f0f0f0;
+        margin-bottom: 0.25rem;
+      }
+      .signup-card .subtitle {
+        color: #999;
+        margin-bottom: 1.75rem;
+      }
+      .form-row-names {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .form-group {
+        margin-bottom: 1.25rem;
+      }
+      .form-group label {
+        display: block;
+        color: #ccc;
+        font-size: 0.9rem;
+        margin-bottom: 0.4rem;
+        font-weight: 500;
+      }
+      .form-group input {
+        width: 100%;
+        padding: 0.7rem 1rem;
+        background: #1a1a1a;
+        border: 1px solid #3a3a3a;
+        border-radius: 8px;
+        color: #f0f0f0;
+        font-size: 0.95rem;
+        transition: border-color 0.2s;
+      }
+      .form-group input:focus {
+        outline: none;
+        border-color: #5a6fb5;
+        background: #1e1e1e;
+      }
+      .error-box {
+        background: rgba(220, 38, 38, 0.1);
+        border: 1px solid rgba(220, 38, 38, 0.3);
+        border-radius: 8px;
+        padding: 0.75rem 1rem;
+        margin-bottom: 1.25rem;
+        display: none;
+      }
+      .error-box p {
+        color: #fca5a5;
+        margin: 0.2rem 0;
+        font-size: 0.9rem;
+      }
+      .signup-btn {
+        width: 100%;
+        padding: 0.75rem;
+        border: none;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: opacity 0.2s;
+        background: linear-gradient(135deg, #5a6fb5, #6a4290);
+        color: #fff;
+      }
+      .signup-btn:hover {
+        opacity: 0.9;
+      }
+      .signup-btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+      }
+      .h-captcha-field {
+        position: absolute;
+        left: -9999px;
+        opacity: 0;
+        height: 0;
+        width: 0;
+        overflow: hidden;
+      }
+      .signin-link {
+        text-align: center;
+        margin-top: 1.25rem;
+        color: #999;
+      }
+      .signin-link a {
+        color: #5a6fb5;
+        text-decoration: none;
+        font-weight: 500;
+      }
+      .signin-link a:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 576px) {
+        .form-row-names {
+          grid-template-columns: 1fr;
+        }
+        .signup-card {
+          margin: 0 1rem;
+          padding: 2rem 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!--Navbar Start-->
+    <nav class="navbar navbar-expand-lg fixed-top custom-nav sticky">
+      <div class="container">
+        <a class="logo navbar-brand" href="../index.html" data-track="nav-click-logo">
+          <span class="logo-light">
+            <svg
+              class="logo"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 512 512" style="height: 40px; margin-top: -5px;"
+            >
+              <path
+                d="M181.3 32.4c17.4 2.9 29.2 19.4 26.3 36.8L197.8 128l95.1 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3s29.2 19.4 26.3 36.8L357.8 128l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0L325.8 320l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8l9.8-58.7-95.1 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8L90.2 384 32 384c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 21.3-128L64 192c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3zM187.1 192L165.8 320l95.1 0 21.3-128-95.1 0z"
+              />
+            </svg>
+            <span class="product-name"
+              >L<span class="animated-gradient">a</span>tt<span
+                class="animated-gradient"
+                >i</span
+              >ce</span
+            >
+          </span>
+          <span class="logo-dark">
+            <svg
+              class="logo"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 512 512" style="height: 40px; margin-top: -5px;"
+            >
+              <path
+                d="M181.3 32.4c17.4 2.9 29.2 19.4 26.3 36.8L197.8 128l95.1 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3s29.2 19.4 26.3 36.8L357.8 128l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0L325.8 320l58.2 0c17.7 0 32 14.3 32 32s-14.3 32-32 32l-68.9 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8l9.8-58.7-95.1 0-11.5 69.3c-2.9 17.4-19.4 29.2-36.8 26.3s-29.2-19.4-26.3-36.8L90.2 384 32 384c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 21.3-128L64 192c-17.7 0-32-14.3-32-32s14.3-32 32-32l68.9 0 11.5-69.3c2.9-17.4 19.4-29.2 36.8-26.3zM187.1 192L165.8 320l95.1 0 21.3-128-95.1 0z"
+              />
+            </svg>
+            <span class="product-name"
+              >L<span class="animated-gradient">a</span>tt<span
+                class="animated-gradient"
+                >i</span
+              >ce</span
+            >
+          </span>
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+          aria-controls="navbarCollapse"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+          data-track="nav-click-menu-toggle"
+        >
+          <span class="hamburger-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <ul class="navbar-nav mx-auto navbar-center" id="mySidenav"></ul>
+          <a href="../docs/index.html" class="btn btn-sm log_btn" data-track="nav-click-docs">Docs</a>
+          <a href="../mission/index.html" class="btn btn-sm log_btn" data-track="nav-click-mission">Mission</a>
+          <a href="../signin/index.html" class="btn btn-sm log_btn" data-track="nav-click-sign-in">Sign In</a>
+          <a
+            href="index.html"
+            class="btn btn-sm log_btn"
+            data-track="nav-click-try-agent"
+            >Get Started</a
+          >
+        </div>
+      </div>
+    </nav>
+    <!-- Navbar End -->
+
+    <section class="signup-section">
+      <div class="signup-card" data-testid="signup-card">
+        <h2>Create Your Account</h2>
+        <p class="subtitle">Get started with a 14-day free trial</p>
+
+        <div class="error-box" data-testid="signup-errors"></div>
+
+        <form id="signup-form">
+          <div class="form-row-names">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="firstName"
+                placeholder="First name"
+                data-testid="signup-first-name"
+              />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="lastName"
+                placeholder="Last name"
+                data-testid="signup-last-name"
+              />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="text"
+              id="email"
+              name="email"
+              placeholder="your.email@example.com"
+              data-testid="signup-email"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              name="password"
+              placeholder="At least 8 characters"
+              data-testid="signup-password"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="inviteCode">Invite Code <span style="color: #999; font-weight: 400;">(optional)</span></label>
+            <input
+              type="text"
+              id="inviteCode"
+              name="inviteCode"
+              placeholder="Enter your invite code"
+              data-testid="signup-invite-code"
+            />
+          </div>
+
+          <div class="h-captcha-field">
+            <input
+              type="text"
+              id="website"
+              name="website"
+              tabindex="-1"
+              autocomplete="off"
+              aria-hidden="true"
+            />
+          </div>
+
+          <button type="submit" class="signup-btn" data-testid="signup-submit" data-track="auth-submit-signup">
+            Create Account
+          </button>
+        </form>
+
+        <p class="signin-link">
+          Already have an account? <a href="../signin/index.html" data-track="auth-click-signin">Sign in here</a>
+        </p>
+      </div>
+    </section>
+
+    <style type="text/css">
+      .footer {
+        margin-top: 20px;
+        border-top: solid 1px #3a3a3a;
+      }
+      .footer .magic-icon-gradient {
+        background: linear-gradient(90deg, #576f92, #8b5c83, #e7a563, #586d46);
+        background-size: 300%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+        animation: gradientShift 5s ease-in-out infinite;
+        padding-left: 2px;
+        padding-right: 2px;
+      }
+    </style>
+    <footer class="footer pt-5 mb-3">
+      <div class="container">
+        <div class="row">
+          <div class="col-lg-12">
+            <div class="text-center">
+              <div class="footer_detail">
+                <p class="footer_desc mx-auto mb-0 mt-3">
+                  Built by PMs, for PMs. 100% of profits fund education for
+                  children and young adults in India.
+                </p>
+                <p class="footer_desc mx-auto mb-0 mt-3">
+                  <a href="../docs/index.html" data-track="footer-click-docs">Docs</a> |
+                  <a href="../mission/index.html" data-track="footer-click-mission">Mission</a> |
+                  <a href="mailto:hello@withlattice.com" data-track="footer-click-support">Support</a>
+                </p>
+                <p class="footer_desc mx-auto mb-0 mt-2" style="font-size: 0.8rem;">
+                  <a href="../privacy/index.html" class="text-muted" data-track="footer-click-privacy">Privacy</a> |
+                  <a href="../terms/index.html" class="text-muted" data-track="footer-click-terms">Terms</a> |
+                  <a href="../contact/index.html" class="text-muted" data-track="footer-click-contact">Contact</a>
+                </p>
+                <p class="footer_desc mx-auto mb-0 mt-3">
+                  <a href="mailto:hello@withlattice.com" data-track="footer-click-email"
+                    >hello@withlattice.com</a
+                  >
+                </p>
+                <div class="fot_div"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Back To Top -->
+    <a href="index.html#" class="back_top" data-track="footer-click-back-to-top"> <i class="bi bi-chevron-up"> </i> </a>
+
+    <!-- Javascript -->
+    <script src="../static/sofash/assets/js/jquery.min.js"></script>
+    <script src="../static/sofash/assets/js/popper.min.js"></script>
+    <script src="../static/sofash/assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../static/sofash/assets/js/jquery.easing.min.js"></script>
+    <script src="../static/sofash/assets/js/scrollspy.min.js"></script>
+    <script src="../static/sofash/assets/js/custom.js"></script>
+
+    <!-- Auth-aware nav button -->
+    <script>
+      (async function () {
+        var navBtn = document.querySelector("[data-track='nav-click-try-agent']");
+        try {
+          var res = await fetch("/api/auth/check", { credentials: "include" });
+          var data = await res.json();
+          if (data.authenticated) {
+            navBtn.textContent = "Open App";
+            navBtn.href = "/app/";
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Sign-up form -->
+    <script>
+      // Safe redirect: only allow relative paths starting with /
+      function getSafeReturnUrl() {
+        var params = new URLSearchParams(window.location.search);
+        var returnUrl = params.get("returnUrl");
+        if (
+          returnUrl &&
+          returnUrl.charAt(0) === "/" &&
+          returnUrl.charAt(1) !== "/"
+        ) {
+          return returnUrl;
+        }
+        return "/app/";
+      }
+
+      // Prepopulate email from query param (e.g. from marketing site)
+      // Pass returnUrl to the signin link
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var email = params.get("email");
+        if (email) {
+          document.getElementById("email").value = email;
+        }
+        var returnUrl = getSafeReturnUrl();
+        if (returnUrl !== "/app/") {
+          var signinLink = document.querySelector(".signin-link a");
+          signinLink.href =
+            "/signin/?returnUrl=" + encodeURIComponent(returnUrl);
+        }
+      })();
+
+      function showErrors(errorBox, messages) {
+        errorBox.textContent = "";
+        messages.forEach(function (msg) {
+          var p = document.createElement("p");
+          p.textContent = msg;
+          errorBox.appendChild(p);
+        });
+        errorBox.style.display = "block";
+      }
+
+      document
+        .getElementById("signup-form")
+        .addEventListener("submit", async function (e) {
+          e.preventDefault();
+
+          var errorBox = document.querySelector(".error-box");
+          var submitBtn = document.querySelector(".signup-btn");
+          var firstName = document.getElementById("firstName").value;
+          var lastName = document.getElementById("lastName").value;
+          var email = document.getElementById("email").value;
+          var password = document.getElementById("password").value;
+          var website = document.getElementById("website").value;
+          var inviteCode = document.getElementById("inviteCode").value.trim();
+
+          // Client-side validation
+          var errors = [];
+          if (!firstName.trim()) {
+            errors.push("First name is required.");
+          }
+          if (!lastName.trim()) {
+            errors.push("Last name is required.");
+          }
+          if (!email.trim()) {
+            errors.push("Email address is required.");
+          } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            errors.push("Please enter a valid email address.");
+          }
+          if (!password || password.length < 8) {
+            errors.push("Password must be at least 8 characters.");
+          }
+
+          if (errors.length > 0) {
+            showErrors(errorBox, errors);
+            return;
+          }
+
+          errorBox.style.display = "none";
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Creating account...";
+
+          try {
+            var response = await fetch("/api/auth/signup", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              credentials: "include",
+              body: JSON.stringify(Object.assign({
+                firstName: firstName,
+                lastName: lastName,
+                email: email,
+                password: password,
+                website: website,
+              }, inviteCode ? { inviteCode: inviteCode } : {})),
+            });
+
+            var data = await response.json();
+
+            if (response.ok) {
+              window.location.href = getSafeReturnUrl();
+            } else {
+              showErrors(errorBox, [data.message]);
+              submitBtn.disabled = false;
+              submitBtn.textContent = "Create Account";
+            }
+          } catch (err) {
+            showErrors(errorBox, [
+              "Network error. Please check your connection and try again.",
+            ]);
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Sign Me Up!";
+          }
+        });
+    </script>
+    <script src="../static/js/analytics.js"></script>
+  </body>
+</html>
